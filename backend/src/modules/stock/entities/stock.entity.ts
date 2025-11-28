@@ -1,3 +1,5 @@
+import { ForbiddenException } from "@nestjs/common";
+
 export type Biome = 
   | 'Amazônia'
   | 'Cerrado'
@@ -23,7 +25,16 @@ export class Stock {
       public biomes: Biome[],
       public description: string
     ) {
+      this.validateBiomes();
 
+    }
+
+    private validateBiomes(): void {
+      for (const biome of this.biomes) {
+        if (!VALID_BIOMES.includes(biome)) {
+          throw new ForbiddenException(`Bioma inválido: ${biome}. Biomas válidos: ${VALID_BIOMES.join(', ')}`);
+        }
+      }
     }
   
     hasBiome(biome: Biome): boolean {

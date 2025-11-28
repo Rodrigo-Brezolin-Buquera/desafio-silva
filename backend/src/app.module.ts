@@ -1,16 +1,16 @@
 import { Module, ValidationPipe } from '@nestjs/common';
 import { ThrottlerGuard } from '@nestjs/throttler';
 import { APP_FILTER, APP_GUARD, APP_PIPE } from '@nestjs/core';
-import { UserModule } from './modules/users/users.module';
 import { ExceptionsFilter } from './common/error/exception-filter';
 import { RateLimitModule } from './common/throttler/throttler.module';
 import { AppConfigModule } from './config/config.module';
+import { StockModule } from './modules/stock/stock.module';
 
 @Module({
   imports: [
     AppConfigModule,
     RateLimitModule,
-    UserModule,
+    StockModule,
   ],
   providers: [
     {
