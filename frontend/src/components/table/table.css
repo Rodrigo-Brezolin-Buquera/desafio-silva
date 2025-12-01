@@ -1,0 +1,34 @@
+.ag-root-wrapper.ag-ltr.ag-layout-normal {
+    font-family: "Ping Pong", "Proxima Nova", "Helvetica Neue", Helvetica, Arial,
+      sans-serif;
+    height: 100% !important;
+
+    width:100%;
+    margin-top: 12px;
+
+    border-radius: 10px;
+  }
+
+  .ag-paging-page-size {
+    display: none !important;
+  }
+
+  .ag-theme-alpine .ag-cell {
+    font-size: 12px !important;
+  }
+
+  .ag-theme-alpine .ag-header-cell-label {
+    font-size: 12px !important;
+    /* font-weight: 400 !important; */
+  }
+
+  @media (max-width: 1366px) {
+    .ag-root-wrapper.ag-ltr.ag-layout-normal {
+      font-family: "Ping Pong", "Proxima Nova", "Helvetica Neue", Helvetica, Arial,
+        sans-serif;
+      height: 100% !important;
+      width: 100%;
+      margin-top: 12px;
+      border-radius: 10px;
+    }
+  }
