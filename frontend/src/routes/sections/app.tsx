@@ -7,29 +7,32 @@ import { renderFallback } from '../components/fallback';
 
 const HomePage = lazy(() => import('../../pages/home'));
 const EditPage = lazy(() => import('../../pages/edit'));
-
-const layoutContent = (
-    <Suspense fallback={renderFallback}>
-      <Outlet />
-    </Suspense>
+const Layout = () => (
+  <Suspense fallback={renderFallback}>
+    <Outlet />
+  </Suspense>
 );
 
 export const appRoutes = [
   {
-    element: <>{layoutContent}</>,
+    path: '/',          
+    element: <Layout />,
     children: [
-      { element: <Navigate to="/home" replace /> },
-      {
-        children: [
-          { path: '/home', element: <HomePage />, index: true,  handle: {
-            title: 'Home' }
-          },
-          { path: '/editar/:id', element: <EditPage />, index: true,  handle: {
-            title: 'Home' }
-          },
-        ],
-      }
-     ],
+      { index: true, element: <Navigate to="/home" replace /> },
+
+      { 
+        path: 'home', 
+        element: <HomePage />, 
+        handle: { title: 'Home' }
+      },
+
+      { 
+        path: 'editar/:id', 
+        element: <EditPage />, 
+        handle: { title: 'Editar' } 
+      },
+    ],
   },
 ];
+
 
