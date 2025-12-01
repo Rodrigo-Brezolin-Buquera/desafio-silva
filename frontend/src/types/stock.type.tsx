@@ -1,0 +1,15 @@
+export type StockData = {
+    id: number;
+    commonName: string;
+    scientificName: string;
+    biomes: Biome[];
+    description: string;
+  };
+
+  export type Biome = 
+  | 'Amazônia'
+  | 'Cerrado'
+  | 'Mata Atlântica'
+  | 'Caatinga'
+  | 'Pampa'
+  | 'Pantanal';
