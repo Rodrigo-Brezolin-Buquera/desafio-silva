@@ -1,7 +1,5 @@
-export * from './useModalSave'
 
-export * from './useModalService';
+export * from './use-modal-service';
 
-export * from './modal-change-status';
 
 export * from './modal-confirm-action';

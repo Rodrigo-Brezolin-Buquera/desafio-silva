@@ -45,7 +45,6 @@ export const Table = ({
     pagination?.setModel({ page: newPage, pageSize });
   };
 
-
   return (
     <div className="ag-theme-alpine" style={{ width, height }}>
       <AgGridReact
@@ -57,6 +56,7 @@ export const Table = ({
         paginationPageSize={pageSize}
         overlayNoRowsTemplate="<span class='no-rows-overlay'>Nenhum item disponível</span>"
         rowSelection="multiple"
+        rowHeight={40}
       />
       {applyPagination && (
         <Pagination

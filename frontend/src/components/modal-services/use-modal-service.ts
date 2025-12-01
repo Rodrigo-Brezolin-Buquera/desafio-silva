@@ -31,7 +31,7 @@ export const useModalService = (
       toggleLoading();
       const response = await serviceFunction(id, ...args);
       toggleLoading();
-      success(response.data);
+      success(`Item deletado`);
       refresh();
       handleCloseModal();
     } catch (e) {
