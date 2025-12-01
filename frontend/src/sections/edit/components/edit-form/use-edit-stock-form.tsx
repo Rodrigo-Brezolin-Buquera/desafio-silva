@@ -5,9 +5,8 @@ import { useToast } from '../../../../contexts/toast-context';
 import { endpoints } from '../../../../services/axios/endpoints';
 import { updateOne } from '../../../../services/axios/requests.service';
 import type { StockData } from '../../../../types/stock.type';
-import { EditStockSchema } from './zod-schema';
 import { useParams } from 'react-router-dom';
-
+import { StockSchema } from '../../../../services/zod/stock-schema';
 
 
 type Props = {
@@ -19,7 +18,7 @@ export const useEditStockForm = ({ initialData }: Props) => {
   const params = useParams()
 
   const methods = useForm({
-    resolver: zodResolver(EditStockSchema),
+    resolver: zodResolver(StockSchema),
     defaultValues: initialData,
   });
 

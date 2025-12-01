@@ -13,3 +13,12 @@ export type StockData = {
   | 'Caatinga'
   | 'Pampa'
   | 'Pantanal';
+
+export const BIOMES: Biome[] = [
+    'Amazônia',
+    'Cerrado',
+    'Mata Atlântica',
+    'Caatinga',
+    'Pampa',
+    'Pantanal',
+  ];
