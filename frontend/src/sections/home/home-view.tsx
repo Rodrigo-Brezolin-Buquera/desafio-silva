@@ -9,11 +9,16 @@ import { endpoints } from '../../services/axios/endpoints';
 import { useCallback } from 'react';
 import { deleteOne } from '../../services/axios/requests.service';
 import { useRouter } from '../../routes/hooks';
+import { ModalCreateStock } from './components/create-modal/create-modal';
+import { useModal } from '../../hooks/use-modal';
+import { Box, Button } from '@mui/material';
 
 export function HomeView() {
   const {stock, setStock} = useStock()
   const fetchStock = useFetchStock({setStock}) 
   const router = useRouter()
+
+  const createModal = useModal()
 
   const URL = endpoints.stock.delete;
   const deleteFn = useCallback((id: number) => deleteOne(URL, id), [URL]);
@@ -30,8 +35,21 @@ export function HomeView() {
         <Typography variant="h3" sx={{ mb: 2 }}>
         Estoque de mudas
         </Typography>
+   
+        <Box display="flex" justifyContent="flex-end" alignItems="center">
+       
+          <Button variant='contained' color="primary" onClick={createModal.handleOpen}>
+           Adicionar estoque
+          </Button>
+        </Box>
 
         <Table data={stock} columns={columnDefs}/>
+
+        <ModalCreateStock 
+          open={createModal.openModal} 
+          handleCloseModal={createModal.handleClose}
+          refresh={fetchStock}
+        />
 
         <ModalConfirmAction
         {...deleteModal.modalProps}

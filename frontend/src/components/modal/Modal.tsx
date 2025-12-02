@@ -36,8 +36,7 @@ const Modal = ({
     <Grid container spacing={2} sx={{ padding: 1 }}>
       {title && (
         <Grid
-          item
-          xs={11}
+          size={11}
           sx={{
             display: 'flex',
             alignItems: 'center',
@@ -54,8 +53,7 @@ const Modal = ({
         </Grid>
       )}
       <Grid
-        item
-        xs={1}
+        size={1}
         sx={{
           display: 'flex',
           justifyContent: 'flex-end',

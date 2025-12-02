@@ -4,17 +4,8 @@ import { Field  } from '../../../../components/hook-form';
 import { Form } from '../../../../components/hook-form/form-provider';
 import { Grid } from "@mui/material";
 
-import type { Biome, StockData } from '../../../../types/stock.type';
+import { BIOMES, type StockData } from '../../../../types/stock.type';
 import { useEditStockForm } from './use-edit-stock-form';
-
-const BIOMES: Biome[] = [
-  'Amazônia',
-  'Cerrado',
-  'Mata Atlântica',
-  'Caatinga',
-  'Pampa',
-  'Pantanal',
-];
 
 type StockEditPageProps = {
   initialData: StockData;
