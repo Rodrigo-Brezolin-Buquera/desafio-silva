@@ -25,7 +25,7 @@ export const useCreateStockForm = ({ handleCloseModal,refresh }: useCreateStockF
 
   const onSubmit = methods.handleSubmit(async (data) => {
     try {
-      await createOne(endpoints.stock.create, data);
+      await createOne(endpoints.catalog.create, data);
       success('Espécie criada com sucesso!');
       refresh()
       methods.reset()

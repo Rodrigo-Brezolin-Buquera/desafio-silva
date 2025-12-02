@@ -15,11 +15,11 @@ export const useFetchStockById = () => {
 
   const fetchStock = useCallback(async () => {
     try {
-      const URL = endpoints.stock.getOne;
+      const URL = endpoints.catalog.getOne;
       const results = await getOne(URL, params.id!);
       setStock(results)
     } catch (e) {
-      console.error('Error fetching Stock:', e);
+      console.error(e);
       warning('Tente buscar novamente');
     }
   }, [
