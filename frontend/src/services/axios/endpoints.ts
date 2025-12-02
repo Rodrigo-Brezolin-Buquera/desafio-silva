@@ -1,11 +1,11 @@
 export const endpoints = {
  
-  stock: {
-    getAll: '/estoque',
-    getOne: '/estoque',
-    create: '/estoque',
-    delete: '/estoque',
-    update: '/estoque',
+  catalog: {
+    getAll: '/catalog',
+    getOne: '/catalog',
+    create: '/catalog',
+    delete: '/catalog',
+    update: '/catalog',
   },
   
 };

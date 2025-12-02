@@ -60,7 +60,7 @@ export const Table = ({
       />
       {applyPagination && (
         <Pagination
-          sx={{ mt: 2, display: 'flex', justifyContent: 'center' }}
+          sx={{ mt: 2, mb:2, display: 'flex', justifyContent: 'center' }}
           count={count}
           page={page}
           onChange={onPageChange}

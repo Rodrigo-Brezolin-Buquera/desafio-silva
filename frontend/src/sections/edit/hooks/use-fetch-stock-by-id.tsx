@@ -4,12 +4,12 @@ import {  useEffect, useCallback, useState } from 'react';
 import { useToast } from '../../../contexts/toast-context';
 import { endpoints } from '../../../services/axios/endpoints';
 import { getOne } from '../../../services/axios/requests.service';
-import type { StockData } from '../../../types/stock.type';
+import type { CatalogItem } from '../../../types/catalog';
 import { useParams } from 'react-router-dom';
 
 
 export const useFetchStockById = () => {
-  const [stock, setStock] = useState<StockData>()
+  const [stock, setStock] = useState<CatalogItem>()
   const { warning } = useToast();
   const params = useParams()
 

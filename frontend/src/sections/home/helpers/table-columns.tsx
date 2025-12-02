@@ -1,5 +1,5 @@
 import type { ColDef, ICellRendererParams } from "ag-grid-community";
-import type { StockData } from "../../../types/stock.type";
+import type { CatalogItem } from "../../../types/catalog";
 import { Box, IconButton } from "@mui/material";
 import { Iconify } from "../../../components/iconify";
 
@@ -11,7 +11,7 @@ export type DefineColumnsProps = {
 export const defineColumns = ({
   handleGoToEdit,
   handleIdToDelete,
-}: DefineColumnsProps): ColDef<StockData>[] => {
+}: DefineColumnsProps): ColDef<CatalogItem>[] => {
 
   return [
     {
@@ -49,7 +49,7 @@ export const defineColumns = ({
       headerName: "Ações",
       colId: "actions",
       width: 80,
-      cellRenderer: (p: ICellRendererParams<StockData>) => (
+      cellRenderer: (p: ICellRendererParams<CatalogItem>) => (
         <Box sx={{ display: "flex", gap: 0.5, mt: "4.5px" }}>
           <IconButton
             size="small"

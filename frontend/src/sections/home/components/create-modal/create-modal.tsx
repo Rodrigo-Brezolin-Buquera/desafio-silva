@@ -1,6 +1,6 @@
 import LoadingButton from '@mui/lab/LoadingButton';
 import { Box, Grid, Paper, Button, MenuItem, Typography, Stack, Chip } from '@mui/material';
-import { BIOMES } from '../../../../types/stock.type';
+import { BIOMES } from '../../../../types/catalog';
 import { useCreateStockForm } from './user-create-stock-form';
 import Modal from '../../../../components/modal/Modal';
 import { Field, Form } from '../../../../components/hook-form';

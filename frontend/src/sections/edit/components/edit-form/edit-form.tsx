@@ -4,11 +4,11 @@ import { Field  } from '../../../../components/hook-form';
 import { Form } from '../../../../components/hook-form/form-provider';
 import { Grid } from "@mui/material";
 
-import { BIOMES, type StockData } from '../../../../types/stock.type';
+import { BIOMES, type CatalogItem } from '../../../../types/catalog';
 import { useEditStockForm } from './use-edit-stock-form';
 
 type StockEditPageProps = {
-  initialData: StockData;
+  initialData: CatalogItem;
 };
 
 export const EditForm = ({ initialData }: StockEditPageProps) => {

@@ -1,4 +1,4 @@
-export type StockData = {
+export type CatalogItem = {
     id: number;
     commonName: string;
     scientificName: string;
