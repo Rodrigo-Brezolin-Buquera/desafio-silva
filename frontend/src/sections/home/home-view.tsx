@@ -41,8 +41,8 @@ export function HomeView() {
 
   const columnDefs = defineColumns({handleIdToDelete, handleGoToEdit})
   return (
-      <Container>
-        <Typography variant="h3" sx={{ mb: 2 }}>
+      <Container  sx={{ backgroundColor: '#e8ece1' }}>
+        <Typography variant="h4" sx={{ mb: 2 }}>
           Catálogo de espécies
         </Typography>
    

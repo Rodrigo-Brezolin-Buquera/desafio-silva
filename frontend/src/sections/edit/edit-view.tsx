@@ -14,7 +14,7 @@ export function EditsView() {
   }
 
   return (
-    <Container>
+    <Container sx={{ backgroundColor: '#e8ece1' }}>
       <Box display="flex" justifyContent="space-between" alignItems="center" mb={3}>
         <Typography variant="h5" fontWeight={700}>
           Editar Espécie
