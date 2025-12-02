@@ -1,34 +1,34 @@
 import { Injectable } from "@nestjs/common";
-import { CreateStockDto } from "./dto/create-stock.dto";
+import { CreateCatalogDto } from "./dto/create-catalog.dto";
 import * as stocksData from "../../database/data/species.json";
-import { FindFilters, StockData } from "./types";
-import { Stock } from "./entities/stock.entity";
+import { FindFilters, CatalogData } from "./types";
+import { Catalog } from "./entities/catalog.entity";
 
 @Injectable()
-export class StockRepository {
-  private db: StockData[] = (stocksData as any).default || stocksData;
+export class CatalogRepository {
+  private db: CatalogData[] = (stocksData as any).default || stocksData;
 
-  create(dto: CreateStockDto): StockData {
+  create(dto: CreateCatalogDto): CatalogData {
     const newId = this.db.length > 0 ? this.db.length + 1 : 1;
 
-    const newStock = Stock.fromJSON({
+    const newItem = Catalog.fromJSON({
       id: newId,
       ...dto,
     });
 
-    this.db.push(newStock);
-    return newStock;
+    this.db.push(newItem);
+    return newItem;
   }
 
-  findAll():StockData[] {
+  findAll():CatalogData[] {
     return this.db;
   }
 
-  findOne(id: number): StockData | undefined {
+  findOne(id: number): CatalogData | undefined {
     return this.db.find(item => item.id === id);
   }
 
-  findWithFilters(filters: FindFilters): StockData[] {
+  findWithFilters(filters: FindFilters): CatalogData[] {
   return this.db.filter(item => {
     if (filters.id !== undefined && item.id !== filters.id) {
       return false;
@@ -63,7 +63,7 @@ export class StockRepository {
   });
 }
 
-  update(id: number, newStock: Stock): StockData | undefined {
+  update(id: number, newItem: Catalog): CatalogData | undefined {
     const index = this.db.findIndex(item => item.id === id);
     
     if (index === -1) {
@@ -72,7 +72,7 @@ export class StockRepository {
 
     this.db[index] = {
       ...this.db[index],
-      ...newStock
+      ...newItem
     };
 
     return this.db[index];

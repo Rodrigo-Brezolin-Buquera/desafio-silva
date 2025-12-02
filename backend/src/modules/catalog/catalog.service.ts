@@ -1,19 +1,19 @@
 import { Injectable, NotFoundException } from "@nestjs/common";
-import { CreateStockDto } from "./dto/create-stock.dto";
-import { UpdateStockDto } from "./dto/update-stock.dto";
-import { StockRepository } from "./stock.repository";
-import { GetStockDto } from "./dto/get-stock.dto";
-import { Stock } from "./entities/stock.entity";
+import { CreateCatalogDto } from "./dto/create-catalog.dto";
+import { UpdateCatalogDto } from "./dto/update-catalog.dto";
+import { CatalogRepository } from "./catalog.repository";
+import { GetCatalogDto } from "./dto/get-catalog.dto";
+import { Catalog } from "./entities/catalog.entity";
 
 @Injectable()
-export class StockService {
-  constructor(private readonly repo: StockRepository) {}
+export class CatalogService {
+  constructor(private readonly repo: CatalogRepository) {}
 
-  create(dto: CreateStockDto) {
+  create(dto: CreateCatalogDto) {
     return this.repo.create(dto);
   }
 
-  findAll(dto: GetStockDto) {
+  findAll(dto: GetCatalogDto) {
     const { id, commonName, scientificName, biome, page = 1 , limit= 20 } = dto;
     const hasFilters = id || commonName || scientificName || biome;
     
@@ -41,9 +41,9 @@ export class StockService {
     return exists;
   }
 
-  update(id: number, dto: UpdateStockDto) {
+  update(id: number, dto: UpdateCatalogDto) {
     const exists = this.findOne(id);
-    const newStock = Stock.fromJSON({
+    const newCatalog = Catalog.fromJSON({
       id,
       commonName: dto.commonName ?? exists.commonName,
       scientificName: dto.scientificName ?? exists.scientificName,
@@ -51,7 +51,7 @@ export class StockService {
       description: dto.description ?? exists.description,
     });
 
-    return this.repo.update(id, newStock)
+    return this.repo.update(id, newCatalog)
   }
 
   remove(id: number) {

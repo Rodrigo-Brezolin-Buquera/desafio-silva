@@ -7,13 +7,12 @@ import {
   IsPositive,
   Max,
 } from "class-validator";
-import { SearchType } from "../types";
 import { PaginationDto } from "src/common/dto/pagination.dto";
 import { IsSafeString } from "src/common/decorators/is-safe-string";
-import { Biome } from "../entities/stock.entity";
+import { Biome } from "../entities/catalog.entity";
 import { Transform } from "class-transformer";
 
-export class GetStockDto extends PaginationDto {
+export class GetCatalogDto extends PaginationDto {
     @IsOptional()
     @Transform(({ value }) => (value !== undefined ? Number(value) : undefined))
     @IsPositive({message: 'o ID deve ser um número positivo'})

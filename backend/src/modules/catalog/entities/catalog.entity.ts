@@ -17,7 +17,7 @@ export const VALID_BIOMES: Biome[] = [
   'Pantanal'
 ];
 
-export class Stock {
+export class Catalog {
     constructor(
       public id: number,
       public commonName: string,
@@ -58,8 +58,8 @@ export class Stock {
       }
     }
   
-    static fromJSON(json: any): Stock {
-      return new Stock(
+    static fromJSON(json: any): Catalog {
+      return new Catalog(
         json.id,
         json.commonName,
         json.scientificName,

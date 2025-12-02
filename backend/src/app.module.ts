@@ -4,13 +4,13 @@ import { APP_FILTER, APP_GUARD, APP_PIPE } from '@nestjs/core';
 import { ExceptionsFilter } from './common/error/exception-filter';
 import { RateLimitModule } from './common/throttler/throttler.module';
 import { AppConfigModule } from './config/config.module';
-import { StockModule } from './modules/stock/stock.module';
+import { CatalogModule } from './modules/catalog/catalog.module';
 
 @Module({
   imports: [
     AppConfigModule,
     RateLimitModule,
-    StockModule,
+    CatalogModule,
   ],
   providers: [
     {

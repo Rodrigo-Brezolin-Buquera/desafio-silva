@@ -1,14 +1,12 @@
-import { Biome } from "./entities/stock.entity";
+import { Biome } from "./entities/catalog.entity";
 
-export type StockData = {
+export type CatalogData = {
   id: number;
   commonName: string;
   scientificName: string;
   biomes: Biome[];
   description: string;
 };
-
-export type SearchType = "commonName" | "scientificName" | "biome";
 
 
 export type FindFilters = {

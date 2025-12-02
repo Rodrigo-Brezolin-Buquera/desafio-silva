@@ -9,10 +9,10 @@ import {
     ArrayMinSize,
     ArrayMaxSize
   } from 'class-validator';
-  import { Biome } from '../entities/stock.entity';
+  import { Biome } from '../entities/catalog.entity';
   import { IsSafeString } from 'src/common/decorators/is-safe-string';
   
-  export class CreateStockDto {
+  export class CreateCatalogDto {
     @IsNotEmpty({ message: 'O nome comum é obrigatório' })
     @IsString({ message: 'O nome comum deve ser um texto' })
     @IsSafeString()
