@@ -58,7 +58,5 @@ export const useSearhForm = ({setCatalog}: useSearhFormProps) => {
     onSubmit(methods.getValues());
   };
 
-  const filters =  cleanFilters(methods.getValues()); 
-
   return { methods, filters: appliedFilters, onSubmit, refresh};
 };

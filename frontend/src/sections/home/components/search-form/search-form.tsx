@@ -71,10 +71,8 @@ export const SearchForm = ({ methods, onSubmit }: SearchFormProps) => {
               </Field.Text>
           </Grid>
 
-
           <Box sx={{ display: 'flex', gap: 2, width: '100%', px: 2, py: 1}}>
-            <LoadingButton
-              
+            <LoadingButton      
               type="submit"
               color="primary"
               variant="contained"
