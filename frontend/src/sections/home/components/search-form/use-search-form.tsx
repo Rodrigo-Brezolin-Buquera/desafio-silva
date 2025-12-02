@@ -35,7 +35,7 @@ export const useSearhForm = ({setCatalog}: useSearhFormProps) => {
     try {
       const payload = {
         page: 1,
-        limit: 10,
+        limit: 20,
         ...defaultValues,
       };
 
