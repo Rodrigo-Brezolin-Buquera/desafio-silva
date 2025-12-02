@@ -1,7 +1,7 @@
 import { Injectable } from "@nestjs/common";
 import { CreateStockDto } from "./dto/create-stock.dto";
 import * as stocksData from "../../database/data/species.json";
-import { StockData } from "./types";
+import { FindFilters, StockData } from "./types";
 import { Stock } from "./entities/stock.entity";
 
 @Injectable()
@@ -28,29 +28,40 @@ export class StockRepository {
     return this.db.find(item => item.id === id);
   }
 
-  findByBiome(biome: string): StockData[] {
-    const term = biome.toLowerCase();
-    return this.db.filter(item => { 
+  findWithFilters(filters: FindFilters): StockData[] {
+  return this.db.filter(item => {
+    if (filters.id !== undefined && item.id !== filters.id) {
+      return false;
+    }
+
+    if (filters.commonName) {
+      const searchTerm = filters.commonName.toLowerCase();
+      if (!item.commonName.toLowerCase().includes(searchTerm)) {
+        return false;
+      }
+    }
+    if (filters.scientificName) {
+      const searchTerm = filters.scientificName.toLowerCase();
+      if (!item.scientificName.toLowerCase().includes(searchTerm)) {
+        return false;
+      }
+    }
+    if (filters.biome) {
       if (!Array.isArray(item.biomes)) {
         return false;
       }
-
-      return item.biomes.some(b => b.toLowerCase().includes(term)
+      const searchTerm = filters.biome.toLowerCase();
+      const hasBiome = item.biomes.some(b => 
+        b.toLowerCase().includes(searchTerm)
       );
-    });
-  }
+      if (!hasBiome) {
+        return false;
+      }
+    }
 
-  findByCommonName(name: string): StockData[] {
-    return this.db.filter(item =>
-      item.commonName.toLowerCase().includes(name.toLowerCase())
-    );
-  }
-
-  findByScientificName(name: string): StockData[] {
-    return this.db.filter(item =>
-      item.scientificName.toLowerCase().includes(name.toLowerCase())
-    );
-  }
+    return true;
+  });
+}
 
   update(id: number, newStock: Stock): StockData | undefined {
     const index = this.db.findIndex(item => item.id === id);

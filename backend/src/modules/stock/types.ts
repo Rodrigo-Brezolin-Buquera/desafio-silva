@@ -9,3 +9,11 @@ export type StockData = {
 };
 
 export type SearchType = "commonName" | "scientificName" | "biome";
+
+
+export type FindFilters = {
+  id?: number;
+  commonName?: string;
+  scientificName?: string;
+  biome?: string;
+}

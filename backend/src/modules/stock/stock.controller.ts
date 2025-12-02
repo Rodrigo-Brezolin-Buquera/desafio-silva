@@ -14,7 +14,7 @@ import { UpdateStockDto } from "./dto/update-stock.dto";
 import { IsPublic } from "src/common/decorators/is-public.decorator";
 import { GetStockDto } from "./dto/get-stock.dto";
 
-@Controller("estoque")
+@Controller("catalog")
 export class StockController {
   constructor(private readonly stockService: StockService) {}
 

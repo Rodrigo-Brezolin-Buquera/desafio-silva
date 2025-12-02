@@ -14,24 +14,23 @@ export class StockService {
   }
 
   findAll(dto: GetStockDto) {
-    const { field, searchBy } = dto;
+    const { id, commonName, scientificName, biome, page = 1 , limit= 20 } = dto;
+    const hasFilters = id || commonName || scientificName || biome;
+    
+    const allData = hasFilters 
+      ? this.repo.findWithFilters({ id, commonName, scientificName, biome })
+      : this.repo.findAll();
 
-    if (!field || !searchBy) {
-      return this.repo.findAll();
-    }
+    const startIndex = (page - 1) * limit;
+    const endIndex = startIndex + limit;
+    const paginatedData = allData.slice(startIndex, endIndex); 
 
-    switch (searchBy) {
-      case "commonName":
-        return this.repo.findByCommonName(field);
-      case "scientificName":
-        return this.repo.findByScientificName(field);
-      case "biome":
-        return this.repo.findByBiome(field);
-      default:
-        return this.repo.findAll();
+    return {
+      data: paginatedData,
+      totalItens: allData.length,
     }
   }
-
+  
   findOne(id: number) {
     const exists = this.repo.findOne(id);
 

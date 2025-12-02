@@ -6,15 +6,10 @@ export class PaginationDto {
   @IsOptional()
   @IsNumber()
   @TransformToIntBounds(1, 50)
-  page?: number;
+  page? = 1;
 
   @IsOptional()
   @IsNumber()
   @TransformToIntBounds(1, 50)
-  limit?: number;
-
-  @IsOptional()
-  @IsString()
-  @IsOrder()
-  order?: string;
+  limit? = 20;
 }
