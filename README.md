@@ -1,61 +1,95 @@
-## 🌱 A Silva
+## Geral
 
-Aqui, a tecnologia impulsiona nossa missão de restauração ecológica em uma escala que realmente faz a diferença. Conectamos quem produz mudas e sementes nativas com os grandes esforços de reflorestamento. Se você se identifica com um propósito de impacto real no meio ambiente e quer usar suas habilidades para viabilizar produção, compra, venda com agilidade, qualidade, diversidade e volume, queremos você no nosso time.
+Este projeto consiste em um catálogo de espécies, composto por Backend e Frontend.
+Para facilitar os testes locais, o banco de dados é simulado em memória.
 
----
+A interface foi desenvolvida com foco em Desktop First, priorizando a experiência em telas maiores, para melhor uso das tabelas.
 
-## Perfil
-
-Procuramos pessoas desenvolvedoras que adoram resolver desafios e construir soluções, desejam usar suas habilidades para transformar o mundo participando de uma missão real de restauração.
-
----
-
-## Projeto
-
-Seu desafio é criar um **Catálogo de Espécies Nativas**. A ideia central é desenvolver uma solução que permita a organização e apresentação das espécies.
-
-Você tem **total liberdade para definir a arquitetura e a abordagem para resolver este problema**. Isso pode incluir desde uma aplicação front-end que exibe os dados até a construção de uma API para servir essas informações ou uma combinação dos dois. Queremos saber como você pensa, resolve um problema e constrói a solução.
-
----
-
-## Instruções
-
-- Faça um **fork** deste repositório para o desenvolvimento.
-- Neste repositório, em `src/data/`, há um arquivo chamado `species.json` com os dados para você trabalhar na solução. Você pode tanto carregá-los em um banco de dados quanto usar o próprio arquivo diretamente no seu projeto.
-- No `README.md`, deixe instruções precisas de como podemos executar os testes e rodar a aplicação localmente.
-- Quando se sentir confortável com a sua solução, abra um **Pull Request** para o repositório original.
+Desenvolvido por: Rodrigo Brezolin Buquera
 
 ---
 
 ## Funcionalidades
 
-Gostaríamos de ser capazes de executar as seguintes ações na sua aplicação:
+Backend 
+ - Endpoints:
+ - GET `/catalog` - busca todos os itens com filtros
+ - GET `/catalog/:id` - busca o itens pelo ID
+ - POST `/catalog` - cria novo item
+ - PUT `/catalog/:id` - edita todos os campos do item
+ - DELETE `/catalog/:id` - remove o item
 
-1. Listar todas as espécies cadastradas.
-2. Buscar por espécies que contenham o termo ou parte dele nos campos que fazem parte do registro da espécie.
-3. Navegar entre as páginas, se necessário.
-4. Adicionar novas espécies e atualizar existentes.
+Frontend
 
-Exemplo de alguns pontos que vamos observar no seu projeto:
-
-- [*Twelve Factor*](https://12factor.net/pt_br/).
-- Organização e Clareza.
-- Testes automatizados.
-
-Caso encontre dificuldade em algum desses pontos, **não deixe de entregar**! Para esta posição, estamos observando mais do que apenas a exatidão da solução.
-
----
-
-## 🛠️ Tecnologias
-
-Nossa filosofia é escolher a stack com melhor *fit* para entrega de uma determinada funcionalidade ou produto.  
-Por isso, você tem total liberdade para usar aquilo que se sentir mais confortável para entregar este desafio. Use a linguagem e as tecnologias que facilitem o desenvolvimento da sua solução com qualidade e domínio.
+- Página inicial: tabela com catálogo de espécies, permitindo busca por múltiplos filtros
+- Página inicial: modal para criação de item
+- Página inicial: botão para excluir item
+- Página inicial: redirecionamento para página de edição
+- Página de edição: possibilidade de editar todos os campos
 
 ---
 
-## 📬 Próximos Passos
+##  Tecnologias
 
-Ao finalizar sua solução, envie um e-mail para **talentos@silvabrasil.bio** com o link do seu **Pull Request**, perfil do **LinkedIn** e seu **currículo** (caso tenha nos encontrado pelo GitHub).  
-Se o seu processo já estiver em andamento, envie o link na thread de e-mail já iniciada.
+Backend: 
+- Node e Nest.js
+Frontend:
+- React, MUI, React-Router-Dom, Zod, Axios e AgGrid 
 
-**Boa sorte! Estamos ansiosos para ver como você resolve problemas e pensa em soluções.** :seedling:
+---
+
+##  Vídeo de uso 
+
+https://www.loom.com/share/2e6e57bc36804b8f9c3a2088cde87cc9
+
+---
+
+## Rodando localmente
+
+Pré-requisitos:
+
+- Git instalado
+-  Node instalado
+
+Passo a passo:
+
+- Clone o repositório e entre na pasta do projeto:
+
+``
+git clone https://github.com/Rodrigo-Brezolin-Buquera/desafio-silva.git
+``
+
+``
+cd desafio-silva
+``
+
+- Rodar o Backend:
+
+``
+cd Backend
+``
+
+``
+npm install
+``
+
+``
+npm run start:dev
+``
+
+- Rodar o Frontend (em outro terminal):
+
+``
+cd ../Frontend
+``
+
+``
+npm install
+``
+
+``
+npm run dev
+``
+
+- Abra a URL exibida pelo frontend - http://localhost:5173.
+
